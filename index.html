@@ -1,0 +1,1495 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027년 온 성도 양육 체크리스트</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Noto Sans KR & Noto Serif KR -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#1e3a5f',
+                            dark: '#142944',
+                            light: '#2b5080',
+                            50: '#f0f4f8',
+                            100: '#dbe6f2'
+                        },
+                        gold: {
+                            DEFAULT: '#c59b27',
+                            dark: '#9e7a18',
+                            light: '#e2be59',
+                            cream: '#fdf8e7',
+                            border: '#eedca4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['"Noto Sans KR"', 'sans-serif'],
+                        serif: ['"Noto Serif KR"', 'serif']
+                    }
+                }
+            }
+        };
+    </script>
+
+    <style>
+        /* 부드러운 스크롤 및 모바일 터치 하이라이트 제거 */
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* [글씨 크게] 모드: 어르신 성도님들을 위한 전체 폰트 확대 */
+        html.large-font {
+            font-size: 19px;
+        }
+        @media (max-width: 640px) {
+            html.large-font {
+                font-size: 18px;
+            }
+        }
+
+        /* 커스텀 대형 체크박스 스타일 */
+        .custom-check:checked + .check-visual {
+            background-color: #1e3a5f;
+            border-color: #1e3a5f;
+        }
+        .custom-check:checked + .check-visual svg {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* 선택된 항목 카드 강조 */
+        .item-card.is-checked {
+            border-color: #1e3a5f;
+            background-color: #f4f8fc;
+        }
+
+        /* 인쇄 / PDF 출력 전용 스타일 */
+        @media print {
+            body {
+                background-color: #ffffff !important;
+                color: #111827 !important;
+                padding-bottom: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .print-only {
+                display: block !important;
+            }
+            .dept-card, .pledge-card {
+                box-shadow: none !important;
+                border: 1.5px solid #cbd5e1 !important;
+                break-inside: avoid;
+                page-break-inside: avoid;
+                margin-bottom: 14px !important;
+            }
+            .hero-header {
+                background: #1e3a5f !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .pledge-card {
+                background: #fdf8e7 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .chip-active {
+                background: #1e3a5f !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .multi-active {
+                background: #c59b27 !important;
+                color: #ffffff !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[#f4f6f9] text-slate-800 font-sans antialiased pb-28 overflow-x-hidden">
+
+    <!-- 1. 상단 히어로 헤더 ([글씨 크게] 토글 버튼 포함) -->
+    <header class="hero-header bg-gradient-to-br from-navy via-navy to-navy-dark text-white border-b-4 border-gold">
+        <div class="max-w-3xl mx-auto px-4 pt-5 pb-7 sm:pt-7 sm:pb-9">
+            <!-- 상단 유틸 바 -->
+            <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/10 border border-gold/50 text-gold-light text-xs sm:text-sm font-semibold tracking-wide">
+                    <span>✝</span> 2027 온 성도 양육 서약
+                </span>
+
+                <!-- 어르신 배려 [글씨 크게] 토글 버튼 -->
+                <button type="button" id="btn-font-toggle" onclick="toggleFontSize()"
+                    class="no-print inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-white/15 hover:bg-white/25 border border-white/30 text-white text-sm font-bold transition-all active:scale-95"
+                    aria-pressed="false">
+                    <span class="text-gold-light text-base leading-none">가+</span>
+                    <span id="font-toggle-label">글씨 크게</span>
+                </button>
+            </div>
+
+            <!-- 제목 영역 -->
+            <div class="text-center sm:text-left">
+                <h1 class="font-serif text-2xl sm:text-3xl font-bold leading-snug text-white mb-2">
+                    2027년 온 성도 양육 체크리스트
+                </h1>
+                <p class="text-gold-light text-base sm:text-lg font-medium">
+                    “예수님과 가까이 하여 주의 재림을 준비하기”
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- 2. 상단 고정(Sticky) 실시간 진행률 바 -->
+    <div class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200 shadow-sm no-print">
+        <div class="max-w-3xl mx-auto px-4 py-3">
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-2">
+                    <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-navy text-white text-xs font-bold shrink-0">✓</span>
+                    <span class="text-sm sm:text-base font-bold text-navy">
+                        서약 작성 현황 (<span id="completed-depts" class="text-gold-dark">0</span> / 6 부서)
+                    </span>
+                    <span id="auto-save-badge" class="hidden sm:inline-block text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full opacity-0 transition-opacity duration-300">
+                        자동 저장됨
+                    </span>
+                </div>
+                <span id="progress-percent" class="text-sm sm:text-base font-extrabold text-navy">0%</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+                <div id="progress-bar" class="h-full bg-gradient-to-r from-navy to-gold rounded-full transition-all duration-300 ease-out" style="width: 0%;"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 메인 콘텐츠 -->
+    <main class="max-w-3xl mx-auto px-4 pt-5 sm:pt-7 space-y-6">
+
+        <!-- 3. 서약자 카드 (부드러운 크림색 강조 #fdf8e7) -->
+        <section class="pledge-card bg-gold-cream border-2 border-gold-border rounded-2xl p-5 sm:p-6 shadow-sm">
+            <div class="flex flex-wrap items-center gap-2 text-base sm:text-lg font-bold text-navy leading-relaxed mb-4">
+                <span>나 :</span>
+                <input type="text" id="member-name" placeholder="성함을 입력하세요"
+                    class="bg-white border-2 border-navy/40 focus:border-navy focus:ring-2 focus:ring-gold/40 rounded-xl px-3.5 py-2 w-44 sm:w-52 text-center font-bold text-navy placeholder-slate-400 outline-none transition-all"
+                    oninput="handleSave()">
+                <span>는/은 2027년 아래와 같이 예수님을 가까이하여 주의 재림을 준비하겠습니다.</span>
+            </div>
+
+            <div class="bg-white/80 rounded-xl p-4 border-l-4 border-gold text-sm sm:text-base text-slate-700 space-y-1.5">
+                <p class="flex items-start gap-2">
+                    <span class="text-gold-dark font-bold">•</span>
+                    <span>각 항목에서 실천할 내용을 자유롭게 선택하시면 됩니다.</span>
+                </p>
+                <p class="flex items-start gap-2">
+                    <span class="text-gold-dark font-bold">•</span>
+                    <span>원하는 항목이 없는 경우 각 항목 아래 <strong>'그 외'</strong>에 직접 작성해 주시기 바랍니다.</span>
+                </p>
+                <p class="flex items-start gap-2 no-print">
+                    <span class="text-gold-dark font-bold">•</span>
+                    <span>작성하신 내용은 현재 기기에 <strong>자동 저장</strong>되며, 하단 버튼으로 카톡 제출 및 인쇄가 가능합니다.</span>
+                </p>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 1. 안식일 학교 -->
+        <!-- ========================================================= -->
+        <section id="section-1" class="dept-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-navy-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-navy text-white font-bold text-lg flex items-center justify-center shrink-0">1</span>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-navy">안식일 학교</h2>
+                </div>
+                <span id="status-1" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-600">미작성</span>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-6">
+                <!-- 1) 말씀을 가까이 -->
+                <div>
+                    <h3 class="text-base sm:text-lg font-bold text-navy mb-3.5 flex items-center gap-2">
+                        <span class="w-1.5 h-5 bg-gold rounded-full shrink-0"></span>
+                        1) 말씀을 가까이
+                    </h3>
+
+                    <div class="space-y-3">
+                        <!-- (1) 합회 제공 통독 표 -->
+                        <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d1_read">
+                            <label class="flex items-start gap-3.5 cursor-pointer">
+                                <input type="checkbox" id="d1_read" class="custom-check sr-only" onchange="onParentToggle('d1_read')">
+                                <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                    <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                </span>
+                                <span class="text-base font-semibold text-slate-800 leading-snug">(1) 합회 제공 통독 표에 의하여 통독하기</span>
+                            </label>
+                            <div class="mt-3 pl-10 flex flex-wrap gap-2.5">
+                                <button type="button" data-single="d1_read_cnt" data-val="연 1회" onclick="toggleSingle('d1_read_cnt', '연 1회', 'd1_read')"
+                                    class="single-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-navy transition-all">연 1회</button>
+                                <button type="button" data-single="d1_read_cnt" data-val="연 2회" onclick="toggleSingle('d1_read_cnt', '연 2회', 'd1_read')"
+                                    class="single-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-navy transition-all">연 2회</button>
+                                <button type="button" data-single="d1_read_cnt" data-val="연 3회" onclick="toggleSingle('d1_read_cnt', '연 3회', 'd1_read')"
+                                    class="single-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-navy transition-all">연 3회</button>
+                            </div>
+                        </div>
+
+                        <!-- (2) 성경책 정독 -->
+                        <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d1_book">
+                            <label class="flex items-start gap-3.5 cursor-pointer">
+                                <input type="checkbox" id="d1_book" class="custom-check sr-only" onchange="handleSave()">
+                                <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                    <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                </span>
+                                <span class="text-base font-semibold text-slate-800 leading-snug">(2) 성경책(예, 창세기 등)을 정하여 정독하기</span>
+                            </label>
+                            <div class="mt-3 pl-10">
+                                <input type="text" id="d1_book_txt" placeholder="정독할 성경책명을 입력하세요 (예: 창세기, 시편)"
+                                    class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-base focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none"
+                                    oninput="autoCheckParent('d1_book', this.value); handleSave();">
+                            </div>
+                        </div>
+
+                        <!-- (3) 매일 성경절 -->
+                        <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d1_daily">
+                            <label class="flex items-start gap-3.5 cursor-pointer">
+                                <input type="checkbox" id="d1_daily" class="custom-check sr-only" onchange="handleSave()">
+                                <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                    <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                </span>
+                                <span class="text-base font-semibold text-slate-800 leading-snug">(3) 매일 성경절 읽고 말씀 묵상하기</span>
+                            </label>
+                        </div>
+
+                        <!-- (4) 그 외 -->
+                        <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d1_other_cb">
+                            <label class="flex items-start gap-3.5 cursor-pointer">
+                                <input type="checkbox" id="d1_other_cb" class="custom-check sr-only" onchange="handleSave()">
+                                <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                    <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                                </span>
+                                <span class="text-base font-semibold text-slate-800 leading-snug">(4) 그 외 :</span>
+                            </label>
+                            <div class="mt-3 pl-10">
+                                <input type="text" id="d1_other_txt" placeholder="나만의 말씀 실천 계획을 직접 입력하세요"
+                                    class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-base focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none"
+                                    oninput="autoCheckParent('d1_other_cb', this.value); handleSave();">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2) 교과 공부하기 & 3) 기억절 (O / X 토글 버튼) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3 border-t border-slate-100">
+                    <div class="rounded-xl border-2 border-gold-border bg-gold-cream/60 p-4 flex flex-col justify-between gap-3">
+                        <span class="text-base font-bold text-navy">2) 교과 공부하기</span>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" data-ox="d1_lesson" data-val="O" onclick="toggleOX('d1_lesson', 'O')"
+                                class="ox-chip py-3 rounded-xl border-2 border-slate-300 bg-white font-extrabold text-lg text-slate-600 hover:border-navy transition-all">O</button>
+                            <button type="button" data-ox="d1_lesson" data-val="X" onclick="toggleOX('d1_lesson', 'X')"
+                                class="ox-chip py-3 rounded-xl border-2 border-slate-300 bg-white font-extrabold text-lg text-slate-600 hover:border-slate-500 transition-all">X</button>
+                        </div>
+                    </div>
+
+                    <div class="rounded-xl border-2 border-gold-border bg-gold-cream/60 p-4 flex flex-col justify-between gap-3">
+                        <span class="text-base font-bold text-navy leading-snug">3) 기억절 쓰기 또는 외우기, 매주 여러 번 읽어 보기</span>
+                        <div class="grid grid-cols-2 gap-2.5">
+                            <button type="button" data-ox="d1_memory" data-val="O" onclick="toggleOX('d1_memory', 'O')"
+                                class="ox-chip py-3 rounded-xl border-2 border-slate-300 bg-white font-extrabold text-lg text-slate-600 hover:border-navy transition-all">O</button>
+                            <button type="button" data-ox="d1_memory" data-val="X" onclick="toggleOX('d1_memory', 'X')"
+                                class="ox-chip py-3 rounded-xl border-2 border-slate-300 bg-white font-extrabold text-lg text-slate-600 hover:border-slate-500 transition-all">X</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 2. 예언의 선물부 -->
+        <!-- ========================================================= -->
+        <section id="section-2" class="dept-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-navy-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-navy text-white font-bold text-lg flex items-center justify-center shrink-0">2</span>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-navy">예언의 선물부</h2>
+                </div>
+                <span id="status-2" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-600">미작성</span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-bold text-navy mb-3.5 flex items-center gap-2">
+                    <span class="w-1.5 h-5 bg-gold rounded-full shrink-0"></span>
+                    1) 예언의 선물을 가까이
+                </h3>
+
+                <div class="space-y-3">
+                    <!-- (1) 합회 제공 통독 표 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d2_read">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d2_read" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(1) 합회 제공 통독 표에 의하여 통독하기</span>
+                        </label>
+                    </div>
+
+                    <!-- (2) 예언의 신 정독 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d2_book">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d2_book" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(2) 예언의 신(예, 정로의 계단)을 정하여 정독하기</span>
+                        </label>
+                        <div class="mt-3 pl-10">
+                            <input type="text" id="d2_book_txt" placeholder="정독할 도서명을 입력하세요 (예: 정로의 계단, 시대의 소망)"
+                                class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-base focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none"
+                                oninput="autoCheckParent('d2_book', this.value); handleSave();">
+                        </div>
+                    </div>
+
+                    <!-- (3) 매일 예언의 신 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d2_daily">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d2_daily" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(3) 매일 예언의 신 구절 읽고 말씀 묵상하기</span>
+                        </label>
+                    </div>
+
+                    <!-- (4) 그 외 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d2_other_cb">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d2_other_cb" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(4) 그 외 :</span>
+                        </label>
+                        <div class="mt-3 pl-10">
+                            <input type="text" id="d2_other_txt" placeholder="기타 실천 계획을 직접 입력하세요"
+                                class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-base focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none"
+                                oninput="autoCheckParent('d2_other_cb', this.value); handleSave();">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 3. 수석 장로 -->
+        <!-- ========================================================= -->
+        <section id="section-3" class="dept-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-navy-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-navy text-white font-bold text-lg flex items-center justify-center shrink-0">3</span>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-navy">수석 장로</h2>
+                </div>
+                <span id="status-3" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-600">미작성</span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-bold text-navy mb-3.5 flex items-center gap-2">
+                    <span class="w-1.5 h-5 bg-gold rounded-full shrink-0"></span>
+                    1) 역할을 다하기
+                </h3>
+
+                <div class="space-y-3.5">
+                    <!-- (1) 직분에 충성하기 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d3_role_cb">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d3_role_cb" class="custom-check sr-only" onchange="onParentToggle('d3_role_cb')">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(1) 직분에 충성하기</span>
+                        </label>
+                        <div class="mt-3 pl-10 grid grid-cols-3 gap-2.5">
+                            <button type="button" data-single="d3_position" data-val="집사" onclick="toggleSingle('d3_position', '집사', 'd3_role_cb')"
+                                class="single-chip py-2.5 px-3 rounded-xl border-2 border-slate-300 bg-white text-base font-bold text-slate-700 hover:border-navy transition-all">집사</button>
+                            <button type="button" data-single="d3_position" data-val="장로" onclick="toggleSingle('d3_position', '장로', 'd3_role_cb')"
+                                class="single-chip py-2.5 px-3 rounded-xl border-2 border-slate-300 bg-white text-base font-bold text-slate-700 hover:border-navy transition-all">장로</button>
+                            <button type="button" data-single="d3_position" data-val="성도" onclick="toggleSingle('d3_position', '성도', 'd3_role_cb')"
+                                class="single-chip py-2.5 px-3 rounded-xl border-2 border-slate-300 bg-white text-base font-bold text-slate-700 hover:border-navy transition-all">성도</button>
+                        </div>
+                    </div>
+
+                    <!-- (2) 예배에 참석하기 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d3_worship_cb">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d3_worship_cb" class="custom-check sr-only" onchange="onParentToggle('d3_worship_cb')">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(2) 예배에 참석하기 <span class="text-sm font-normal text-slate-500">(다중 선택)</span></span>
+                        </label>
+                        <div class="mt-3 pl-10 flex flex-wrap gap-2.5">
+                            <button type="button" data-multi="d3_worship" data-val="화(온라인)" onclick="toggleMulti('d3_worship', '화(온라인)', 'd3_worship_cb')"
+                                class="multi-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-gold transition-all">화(온라인)</button>
+                            <button type="button" data-multi="d3_worship" data-val="화(교회)" onclick="toggleMulti('d3_worship', '화(교회)', 'd3_worship_cb')"
+                                class="multi-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-gold transition-all">화(교회)</button>
+                            <button type="button" data-multi="d3_worship" data-val="금(온라인)" onclick="toggleMulti('d3_worship', '금(온라인)', 'd3_worship_cb')"
+                                class="multi-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-gold transition-all">금(온라인)</button>
+                            <button type="button" data-multi="d3_worship" data-val="금(교회)" onclick="toggleMulti('d3_worship', '금(교회)', 'd3_worship_cb')"
+                                class="multi-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-gold transition-all">금(교회)</button>
+                            <button type="button" data-multi="d3_worship" data-val="안(교회)" onclick="toggleMulti('d3_worship', '안(교회)', 'd3_worship_cb')"
+                                class="multi-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-gold transition-all">안(교회)</button>
+                        </div>
+                    </div>
+
+                    <!-- (3) 헌신하기 (각종 헌금하기) -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d3_offer_cb">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d3_offer_cb" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(3) 헌신하기 (각종 헌금하기)</span>
+                        </label>
+                        <div class="mt-3 pl-10 grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="flex items-center gap-2 bg-white border-2 border-slate-300 focus-within:border-navy focus-within:ring-2 focus-within:ring-navy/20 rounded-xl px-3.5 py-2.5">
+                                <label for="d3_monthly" class="font-bold text-navy shrink-0">월정</label>
+                                <input type="text" id="d3_monthly" inputmode="numeric" placeholder="0"
+                                    class="w-full text-right text-base font-bold text-slate-800 outline-none bg-transparent"
+                                    oninput="formatMoney(this); autoCheckParent('d3_offer_cb', this.value); handleSave();">
+                                <span class="font-semibold text-slate-600 shrink-0">원</span>
+                            </div>
+                            <div class="flex items-center gap-2 bg-white border-2 border-slate-300 focus-within:border-navy focus-within:ring-2 focus-within:ring-navy/20 rounded-xl px-3.5 py-2.5">
+                                <label for="d3_dorcas" class="font-bold text-navy shrink-0">도르가</label>
+                                <input type="text" id="d3_dorcas" inputmode="numeric" placeholder="0"
+                                    class="w-full text-right text-base font-bold text-slate-800 outline-none bg-transparent"
+                                    oninput="formatMoney(this); autoCheckParent('d3_offer_cb', this.value); handleSave();">
+                                <span class="font-semibold text-slate-600 shrink-0">원</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 4. 선교부 -->
+        <!-- ========================================================= -->
+        <section id="section-4" class="dept-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-navy-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-navy text-white font-bold text-lg flex items-center justify-center shrink-0">4</span>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-navy">선교부</h2>
+                </div>
+                <span id="status-4" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-600">미작성</span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-bold text-navy mb-3.5 flex items-center gap-2">
+                    <span class="w-1.5 h-5 bg-gold rounded-full shrink-0"></span>
+                    1) 선교하기
+                </h3>
+
+                <div class="space-y-3">
+                    <!-- (1) 접촉 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d4_contact">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d4_contact" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(1) 연 1명 1회 이상 접촉하기</span>
+                        </label>
+                    </div>
+
+                    <!-- (2) 사귀기 목표 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d4_friend">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d4_friend" class="custom-check sr-only" onchange="onParentToggle('d4_friend')">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(2) 사귀기 목표</span>
+                        </label>
+                        <div class="mt-3 pl-10 flex flex-wrap gap-2.5">
+                            <button type="button" data-single="d4_friend_cnt" data-val="연 1인 사귀기" onclick="toggleSingle('d4_friend_cnt', '연 1인 사귀기', 'd4_friend')"
+                                class="single-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-navy transition-all">연 1인 사귀기</button>
+                            <button type="button" data-single="d4_friend_cnt" data-val="2인 사귀기" onclick="toggleSingle('d4_friend_cnt', '2인 사귀기', 'd4_friend')"
+                                class="single-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-navy transition-all">2인 사귀기</button>
+                            <button type="button" data-single="d4_friend_cnt" data-val="3인 사귀기" onclick="toggleSingle('d4_friend_cnt', '3인 사귀기', 'd4_friend')"
+                                class="single-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-navy transition-all">3인 사귀기</button>
+                        </div>
+                    </div>
+
+                    <!-- (3) 교회 데리고 오기 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d4_bring">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d4_bring" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(3) 연 1명 1회 이상 교회 데리고 오기</span>
+                        </label>
+                    </div>
+
+                    <!-- (4) 교인 만들기(침례) -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d4_baptize">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d4_baptize" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(4) 연 1명 교인 만들기(침례)</span>
+                        </label>
+                    </div>
+
+                    <!-- (5) 그 외 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d4_other_cb">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d4_other_cb" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(5) 그 외 :</span>
+                        </label>
+                        <div class="mt-3 pl-10">
+                            <input type="text" id="d4_other_txt" placeholder="기타 선교 계획을 직접 입력하세요"
+                                class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-base focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none"
+                                oninput="autoCheckParent('d4_other_cb', this.value); handleSave();">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 5. 가정 봉사부 (2개 탭 전환) -->
+        <!-- ========================================================= -->
+        <section id="section-5" class="dept-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-navy-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-navy text-white font-bold text-lg flex items-center justify-center shrink-0">5</span>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-navy">가정 봉사부</h2>
+                </div>
+                <span id="status-5" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-600">미작성</span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <!-- 상단 2개 탭 버튼 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-1.5 bg-slate-100 rounded-2xl mb-5 no-print">
+                    <button type="button" id="fam-tab-btn-1" onclick="switchFamilyTab(1)"
+                        class="py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all text-center bg-navy text-white shadow-sm">
+                        1) 가족이 재림교회 출석
+                    </button>
+                    <button type="button" id="fam-tab-btn-2" onclick="switchFamilyTab(2)"
+                        class="py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all text-center text-slate-600 hover:text-navy">
+                        2) 가족이 신앙하지 못함
+                    </button>
+                </div>
+
+                <!-- 탭 1: 가족이 재림교회에 출석하시는 분 -->
+                <div id="fam-panel-1" class="space-y-3">
+                    <h3 class="text-base sm:text-lg font-bold text-navy mb-3 flex items-center gap-2">
+                        <span class="w-1.5 h-5 bg-gold rounded-full shrink-0"></span>
+                        1) 가족 신앙 지키기 (가족이 재림교회에 출석하시는 분)
+                    </h3>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_1_church">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_1_church" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(1) 교회 봉사 같이하기 (대청소, 식사 당번, 차량 당번 등)</span>
+                        </label>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_1_local">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_1_local" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(2) 지역사회 봉사 같이하기 (집 청소, 말벗, 집수리 등)</span>
+                        </label>
+                    </div>
+
+                    <!-- (3) 가족 예배드리기 (다중 선택) -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_1_worship">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_1_worship" class="custom-check sr-only" onchange="onParentToggle('d5_1_worship')">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(3) 가족 예배드리기 <span class="text-sm font-normal text-slate-500">(다중 선택)</span></span>
+                        </label>
+                        <div class="mt-3 pl-10 flex flex-wrap gap-2.5">
+                            <button type="button" data-multi="d5_1_freq" data-val="매일" onclick="toggleMulti('d5_1_freq', '매일', 'd5_1_worship')"
+                                class="multi-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-gold transition-all">매일</button>
+                            <button type="button" data-multi="d5_1_freq" data-val="매주" onclick="toggleMulti('d5_1_freq', '매주', 'd5_1_worship')"
+                                class="multi-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-gold transition-all">매주</button>
+                            <button type="button" data-multi="d5_1_freq" data-val="같이 모일 때" onclick="toggleMulti('d5_1_freq', '같이 모일 때', 'd5_1_worship')"
+                                class="multi-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-gold transition-all">같이 모일 때</button>
+                            <button type="button" data-multi="d5_1_freq" data-val="명절 등" onclick="toggleMulti('d5_1_freq', '명절 등', 'd5_1_worship')"
+                                class="multi-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-gold transition-all">명절 등</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_1_attend">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_1_attend" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(4) 화·금·안 빠짐 없이 예배 참석하기</span>
+                        </label>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_1_other_cb">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_1_other_cb" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(5) 그 외 가족 신앙 성장 계획 세우기 :</span>
+                        </label>
+                        <div class="mt-3 pl-10">
+                            <input type="text" id="d5_1_other_txt" placeholder="가족 신앙 성장 계획을 직접 입력하세요"
+                                class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-base focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none"
+                                oninput="autoCheckParent('d5_1_other_cb', this.value); handleSave();">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 탭 2: 가족이 신앙하지 못하는 분 -->
+                <div id="fam-panel-2" class="hidden space-y-3">
+                    <h3 class="text-base sm:text-lg font-bold text-navy mb-3 flex items-center gap-2">
+                        <span class="w-1.5 h-5 bg-gold rounded-full shrink-0"></span>
+                        2) 가족 신앙 지키기 (가족이 신앙하지 못하는 분)
+                    </h3>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_2_pray">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_2_pray" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(1) 하루 한 번 이상 신앙을 갖도록 기도하기</span>
+                        </label>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_2_intro">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_2_intro" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(2) 가족에게 신앙 소개하기</span>
+                        </label>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_2_invite">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_2_invite" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(3) 특별한 날 초대하기</span>
+                        </label>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_2_pastor">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_2_pastor" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(4) 담임목사 만남 추진</span>
+                        </label>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_2_group">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_2_group" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(5) 교회 소그룹 초대하기 (탁구, 골프, 오카리나 등)</span>
+                        </label>
+                    </div>
+
+                    <!-- (6) 더 세븐스 -->
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_2_seventh">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_2_seventh" class="custom-check sr-only" onchange="onParentToggle('d5_2_seventh')">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(6) 더 세븐스에 가입하여 봉사하기</span>
+                        </label>
+                        <div class="mt-3 pl-10 flex flex-wrap gap-2.5">
+                            <button type="button" data-single="d5_2_seventh_cnt" data-val="1회" onclick="toggleSingle('d5_2_seventh_cnt', '1회', 'd5_2_seventh')"
+                                class="single-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-navy transition-all">1회</button>
+                            <button type="button" data-single="d5_2_seventh_cnt" data-val="1회 이상" onclick="toggleSingle('d5_2_seventh_cnt', '1회 이상', 'd5_2_seventh')"
+                                class="single-chip px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-sm sm:text-base font-bold text-slate-700 hover:border-navy transition-all">1회 이상</button>
+                        </div>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d5_2_other_cb">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d5_2_other_cb" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(7) 그 외 가족 신앙 지키기 :</span>
+                        </label>
+                        <div class="mt-3 pl-10">
+                            <input type="text" id="d5_2_other_txt" placeholder="기타 가족 신앙 지키기 계획을 직접 입력하세요"
+                                class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-base focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none"
+                                oninput="autoCheckParent('d5_2_other_cb', this.value); handleSave();">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- 6. 도르가회 -->
+        <!-- ========================================================= -->
+        <section id="section-6" class="dept-card bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
+            <div class="bg-navy-50 px-5 py-4 border-b border-slate-200 flex items-center justify-between gap-2">
+                <div class="flex items-center gap-3">
+                    <span class="w-9 h-9 rounded-xl bg-navy text-white font-bold text-lg flex items-center justify-center shrink-0">6</span>
+                    <h2 class="font-serif text-lg sm:text-xl font-bold text-navy">도르가회</h2>
+                </div>
+                <span id="status-6" class="text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-600">미작성</span>
+            </div>
+
+            <div class="p-5 sm:p-6">
+                <h3 class="text-base sm:text-lg font-bold text-navy mb-3.5 flex items-center gap-2">
+                    <span class="w-1.5 h-5 bg-gold rounded-full shrink-0"></span>
+                    1) 나는 이웃을 위해 봉사하고자 아래와 같이 실천한다.
+                </h3>
+
+                <div class="space-y-3">
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d6_meet">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d6_meet" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(1) 년 1회 이상 년 1명 이상 이웃을 만난다.</span>
+                        </label>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d6_ask">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d6_ask" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(2) 년 1회 이상 년 1명 이상 이웃에게 교회가 무엇을 돕는지 묻는다.</span>
+                        </label>
+                    </div>
+
+                    <div class="item-card rounded-xl border-2 border-slate-200 p-4 transition-colors" data-item="d6_custom_cb">
+                        <label class="flex items-start gap-3.5 cursor-pointer">
+                            <input type="checkbox" id="d6_custom_cb" class="custom-check sr-only" onchange="handleSave()">
+                            <span class="check-visual w-7 h-7 mt-0.5 rounded-lg border-2 border-slate-300 bg-white flex items-center justify-center shrink-0 transition-colors">
+                                <svg class="w-4 h-4 text-white opacity-0 transform scale-75 transition-all" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                            </span>
+                            <span class="text-base font-semibold text-slate-800 leading-snug">(3) 년 1회 이상 년 1명 이상 이웃에게 (실천 내용 직접 입력) :</span>
+                        </label>
+                        <div class="mt-3 pl-10">
+                            <input type="text" id="d6_custom_txt" placeholder="예: 반찬 나누기, 필요한 물품 전달하기, 안부 전화하기 등"
+                                class="w-full px-4 py-2.5 rounded-xl border-2 border-slate-300 bg-white text-base focus:border-navy focus:ring-2 focus:ring-navy/20 outline-none"
+                                oninput="autoCheckParent('d6_custom_cb', this.value); handleSave();">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 인쇄 전용 하단 서명란 (화면에서는 숨김, 인쇄 시에만 표시) -->
+        <div class="hidden print-only pt-8 pb-4 px-4 border-t-2 border-slate-300 mt-8">
+            <div class="text-right space-y-3 font-serif">
+                <p class="text-base font-semibold text-slate-800">2027년 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;월 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;일</p>
+                <p class="text-lg font-bold text-navy">
+                    서약자 : <span id="print-sign-name" class="inline-block min-w-[120px] text-center border-b border-slate-600 px-2"></span> (서명)
+                </p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========================================================= -->
+    <!-- 하단 고정 액션 바 -->
+    <!-- ========================================================= -->
+    <div class="fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-[0_-4px_16px_rgba(0,0,0,0.07)] no-print">
+        <div class="max-w-3xl mx-auto px-3 sm:px-4 py-3 flex items-center gap-2 sm:gap-3">
+            <button type="button" onclick="openResetModal()"
+                class="px-3.5 sm:px-4 py-3.5 rounded-xl border-2 border-slate-300 bg-white hover:bg-red-50 hover:text-red-600 hover:border-red-300 text-slate-700 font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-1.5 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                <span>초기화</span>
+            </button>
+
+            <button type="button" onclick="handlePrint()"
+                class="px-3.5 sm:px-5 py-3.5 rounded-xl border-2 border-gold bg-gold-cream hover:bg-gold hover:text-white text-navy font-bold text-sm sm:text-base transition-colors flex items-center justify-center gap-1.5 shrink-0">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg>
+                <span>인쇄 / PDF</span>
+            </button>
+
+            <button type="button" onclick="openSummaryModal()"
+                class="flex-1 py-3.5 px-4 rounded-xl bg-navy hover:bg-navy-dark text-white font-bold text-sm sm:text-base shadow-md transition-all flex items-center justify-center gap-2">
+                <svg class="w-5 h-5 text-gold-light shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path></svg>
+                <span>서약서 요약·복사</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 모달 1: 서약서 요약 및 원클릭 복사 -->
+    <!-- ========================================================= -->
+    <div id="summary-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 no-print" onclick="if(event.target===this) closeSummaryModal()">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-lg w-full max-h-[88vh] flex flex-col overflow-hidden">
+            <div class="bg-navy text-white px-5 py-4 flex items-center justify-between">
+                <h3 class="font-serif text-lg font-bold flex items-center gap-2">
+                    <span class="text-gold-light">✝</span> 2027년 양육 서약서 요약
+                </h3>
+                <button type="button" onclick="closeSummaryModal()" class="text-white/80 hover:text-white p-1 rounded-lg">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+                </button>
+            </div>
+
+            <div class="p-5 overflow-y-auto flex-1">
+                <p class="text-sm text-slate-600 mb-3">
+                    아래 <strong>[원클릭 복사하기]</strong> 버튼을 눌러 <strong>카카오톡</strong>이나 <strong>문자</strong>에 바로 붙여넣어 제출하실 수 있습니다.
+                </p>
+                <textarea id="summary-textarea" readonly rows="13"
+                    class="w-full p-4 rounded-xl bg-slate-50 border-2 border-slate-200 text-slate-800 text-sm sm:text-base leading-relaxed font-sans outline-none resize-none"></textarea>
+            </div>
+
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex gap-2.5">
+                <button type="button" onclick="closeSummaryModal()"
+                    class="px-5 py-3 rounded-xl border-2 border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold text-base transition-colors">
+                    닫기
+                </button>
+                <button type="button" onclick="copySummary()"
+                    class="flex-1 py-3 px-4 rounded-xl bg-gold hover:bg-gold-dark text-white font-bold text-base shadow-md transition-colors flex items-center justify-center gap-2">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"></path></svg>
+                    <span>원클릭 복사하기</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 모달 2: 초기화 확인 대화창 -->
+    <!-- ========================================================= -->
+    <div id="reset-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-900/60 backdrop-blur-sm p-4 no-print" onclick="if(event.target===this) closeResetModal()">
+        <div class="bg-white rounded-2xl shadow-2xl max-w-sm w-full overflow-hidden">
+            <div class="p-6 text-center">
+                <div class="w-14 h-14 rounded-full bg-red-100 text-red-600 flex items-center justify-center mx-auto mb-4">
+                    <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"></path></svg>
+                </div>
+                <h3 class="text-lg font-bold text-slate-900 mb-2">작성 내용을 모두 초기화할까요?</h3>
+                <p class="text-sm text-slate-600 leading-relaxed">지금까지 체크하고 입력하신 2027년 양육 체크리스트 내용이 모두 삭제됩니다.</p>
+            </div>
+            <div class="p-4 bg-slate-50 border-t border-slate-200 flex gap-2.5">
+                <button type="button" onclick="closeResetModal()"
+                    class="flex-1 py-3 rounded-xl border-2 border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-bold transition-colors">
+                    취소
+                </button>
+                <button type="button" onclick="confirmReset()"
+                    class="flex-1 py-3 rounded-xl bg-red-600 hover:bg-red-700 text-white font-bold transition-colors">
+                    초기화
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 -->
+    <div id="toast" class="fixed bottom-24 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 transition-all duration-300 no-print">
+        <div class="bg-navy-dark text-white px-5 py-3 rounded-full shadow-xl border border-gold/50 text-sm sm:text-base font-semibold flex items-center gap-2 whitespace-nowrap">
+            <span class="text-gold-light">✓</span>
+            <span id="toast-msg">복사되었습니다!</span>
+        </div>
+    </div>
+
+    <!-- ========================================================= -->
+    <!-- 자바스크립트: 상태 관리, 자동 저장, 진행률, 요약/복사/인쇄 -->
+    <!-- ========================================================= -->
+    <script>
+        const STORAGE_KEY = 'church_2027_nurture_checklist_v1';
+
+        // 모든 체크박스 ID 목록
+        const CHECKBOX_IDS = [
+            'd1_read', 'd1_book', 'd1_daily', 'd1_other_cb',
+            'd2_read', 'd2_book', 'd2_daily', 'd2_other_cb',
+            'd3_role_cb', 'd3_worship_cb', 'd3_offer_cb',
+            'd4_contact', 'd4_friend', 'd4_bring', 'd4_baptize', 'd4_other_cb',
+            'd5_1_church', 'd5_1_local', 'd5_1_worship', 'd5_1_attend', 'd5_1_other_cb',
+            'd5_2_pray', 'd5_2_intro', 'd5_2_invite', 'd5_2_pastor', 'd5_2_group', 'd5_2_seventh', 'd5_2_other_cb',
+            'd6_meet', 'd6_ask', 'd6_custom_cb'
+        ];
+
+        // 모든 텍스트/금액 입력란 ID 목록
+        const TEXT_IDS = [
+            'member-name',
+            'd1_book_txt', 'd1_other_txt',
+            'd2_book_txt', 'd2_other_txt',
+            'd3_monthly', 'd3_dorcas',
+            'd4_other_txt',
+            'd5_1_other_txt', 'd5_2_other_txt',
+            'd6_custom_txt'
+        ];
+
+        // 앱 상태 객체
+        function createInitialState() {
+            return {
+                single: {
+                    d1_read_cnt: '',
+                    d3_position: '',
+                    d4_friend_cnt: '',
+                    d5_2_seventh_cnt: ''
+                },
+                ox: {
+                    d1_lesson: '',
+                    d1_memory: ''
+                },
+                multi: {
+                    d3_worship: [],
+                    d5_1_freq: []
+                },
+                familyTab: 1,
+                largeFont: false
+            };
+        }
+
+        let appState = createInitialState();
+        let saveBadgeTimer = null;
+        let toastTimer = null;
+
+        // 페이지 로드 시 저장된 데이터 복원
+        window.addEventListener('DOMContentLoaded', () => {
+            loadFromStorage();
+            renderAll();
+        });
+
+        /* ---------------- 글씨 크기 토글 ---------------- */
+        function toggleFontSize() {
+            appState.largeFont = !appState.largeFont;
+            applyFontSize();
+            handleSave();
+        }
+
+        function applyFontSize() {
+            const btn = document.getElementById('btn-font-toggle');
+            const label = document.getElementById('font-toggle-label');
+            if (appState.largeFont) {
+                document.documentElement.classList.add('large-font');
+                btn.setAttribute('aria-pressed', 'true');
+                btn.classList.add('bg-gold', 'border-gold-light', 'text-navy-dark');
+                btn.classList.remove('bg-white/15', 'border-white/30', 'text-white');
+                label.textContent = '글씨 보통';
+            } else {
+                document.documentElement.classList.remove('large-font');
+                btn.setAttribute('aria-pressed', 'false');
+                btn.classList.remove('bg-gold', 'border-gold-light', 'text-navy-dark');
+                btn.classList.add('bg-white/15', 'border-white/30', 'text-white');
+                label.textContent = '글씨 크게';
+            }
+        }
+
+        /* ---------------- 입력 보조 기능 ---------------- */
+        // 금액 천 단위 콤마 자동 포맷
+        function formatMoney(inputEl) {
+            const digits = inputEl.value.replace(/[^0-9]/g, '');
+            inputEl.value = digits ? Number(digits).toLocaleString('ko-KR') : '';
+        }
+
+        // 하위 입력 시 상위 체크박스 자동 체크
+        function autoCheckParent(parentCheckboxId, value) {
+            if (value && value.trim().length > 0) {
+                const cb = document.getElementById(parentCheckboxId);
+                if (cb) cb.checked = true;
+            }
+        }
+
+        // 상위 체크박스 해제 시 연결된 하위 칩 초기화
+        function onParentToggle(parentId) {
+            const cb = document.getElementById(parentId);
+            if (cb && !cb.checked) {
+                if (parentId === 'd1_read') appState.single.d1_read_cnt = '';
+                if (parentId === 'd3_role_cb') appState.single.d3_position = '';
+                if (parentId === 'd3_worship_cb') appState.multi.d3_worship = [];
+                if (parentId === 'd4_friend') appState.single.d4_friend_cnt = '';
+                if (parentId === 'd5_1_worship') appState.multi.d5_1_freq = [];
+                if (parentId === 'd5_2_seventh') appState.single.d5_2_seventh_cnt = '';
+            }
+            renderAll();
+            handleSave();
+        }
+
+        // 라디오 칩 단일 선택 (선택 시 상위 체크박스 자동 체크)
+        function toggleSingle(groupKey, value, parentCheckboxId) {
+            if (appState.single[groupKey] === value) {
+                appState.single[groupKey] = '';
+            } else {
+                appState.single[groupKey] = value;
+                if (parentCheckboxId) {
+                    const cb = document.getElementById(parentCheckboxId);
+                    if (cb) cb.checked = true;
+                }
+            }
+            renderAll();
+            handleSave();
+        }
+
+        // O / X 토글 버튼
+        function toggleOX(key, value) {
+            appState.ox[key] = (appState.ox[key] === value) ? '' : value;
+            renderAll();
+            handleSave();
+        }
+
+        // 다중 선택 칩 (선택 시 상위 체크박스 자동 체크)
+        function toggleMulti(groupKey, value, parentCheckboxId) {
+            const list = appState.multi[groupKey] || [];
+            const idx = list.indexOf(value);
+            if (idx > -1) {
+                list.splice(idx, 1);
+            } else {
+                list.push(value);
+                if (parentCheckboxId) {
+                    const cb = document.getElementById(parentCheckboxId);
+                    if (cb) cb.checked = true;
+                }
+            }
+            appState.multi[groupKey] = list;
+            renderAll();
+            handleSave();
+        }
+
+        // 가정 봉사부 2개 탭 전환
+        function switchFamilyTab(tabNum) {
+            appState.familyTab = tabNum;
+            const p1 = document.getElementById('fam-panel-1');
+            const p2 = document.getElementById('fam-panel-2');
+            const b1 = document.getElementById('fam-tab-btn-1');
+            const b2 = document.getElementById('fam-tab-btn-2');
+
+            if (tabNum === 1) {
+                p1.classList.remove('hidden');
+                p2.classList.add('hidden');
+                b1.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all text-center bg-navy text-white shadow-sm';
+                b2.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all text-center text-slate-600 hover:text-navy';
+            } else {
+                p1.classList.add('hidden');
+                p2.classList.remove('hidden');
+                b2.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all text-center bg-navy text-white shadow-sm';
+                b1.className = 'py-3 px-4 rounded-xl text-sm sm:text-base font-bold transition-all text-center text-slate-600 hover:text-navy';
+            }
+            handleSave();
+        }
+
+        /* ---------------- UI 렌더링 & 진행률 계산 ---------------- */
+        function renderAll() {
+            // 1) 항목 카드 체크 하이라이트
+            document.querySelectorAll('.item-card').forEach(card => {
+                const cbId = card.dataset.item;
+                const cb = document.getElementById(cbId);
+                card.classList.toggle('is-checked', !!(cb && cb.checked));
+            });
+
+            // 2) 단일 칩 버튼 스타일
+            document.querySelectorAll('.single-chip').forEach(btn => {
+                const isActive = appState.single[btn.dataset.single] === btn.dataset.val;
+                if (isActive) {
+                    btn.classList.add('bg-navy', 'text-white', 'border-navy', 'shadow-sm', 'chip-active');
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+                } else {
+                    btn.classList.remove('bg-navy', 'text-white', 'border-navy', 'shadow-sm', 'chip-active');
+                    btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+                }
+            });
+
+            // 3) O / X 버튼 스타일
+            document.querySelectorAll('.ox-chip').forEach(btn => {
+                const val = btn.dataset.val;
+                const isActive = appState.ox[btn.dataset.ox] === val;
+                btn.classList.remove('bg-navy', 'bg-slate-600', 'text-white', 'border-navy', 'border-slate-600', 'shadow-sm', 'chip-active');
+                btn.classList.add('bg-white', 'text-slate-600', 'border-slate-300');
+                if (isActive) {
+                    btn.classList.remove('bg-white', 'text-slate-600', 'border-slate-300');
+                    if (val === 'O') {
+                        btn.classList.add('bg-navy', 'text-white', 'border-navy', 'shadow-sm', 'chip-active');
+                    } else {
+                        btn.classList.add('bg-slate-600', 'text-white', 'border-slate-600', 'shadow-sm');
+                    }
+                }
+            });
+
+            // 4) 다중 칩 버튼 스타일
+            document.querySelectorAll('.multi-chip').forEach(btn => {
+                const arr = appState.multi[btn.dataset.multi] || [];
+                const isActive = arr.includes(btn.dataset.val);
+                if (isActive) {
+                    btn.classList.add('bg-gold', 'text-white', 'border-gold', 'shadow-sm', 'multi-active');
+                    btn.classList.remove('bg-white', 'text-slate-700', 'border-slate-300');
+                } else {
+                    btn.classList.remove('bg-gold', 'text-white', 'border-gold', 'shadow-sm', 'multi-active');
+                    btn.classList.add('bg-white', 'text-slate-700', 'border-slate-300');
+                }
+            });
+
+            updateProgress();
+        }
+
+        function updateProgress() {
+            const isChecked = id => !!(document.getElementById(id)?.checked);
+            const hasText = id => ((document.getElementById(id)?.value || '').trim().length > 0);
+
+            const deptDone = [
+                // 1. 안식일 학교
+                isChecked('d1_read') || isChecked('d1_book') || isChecked('d1_daily') || isChecked('d1_other_cb') ||
+                appState.ox.d1_lesson !== '' || appState.ox.d1_memory !== '',
+                // 2. 예언의 선물부
+                isChecked('d2_read') || isChecked('d2_book') || isChecked('d2_daily') || isChecked('d2_other_cb'),
+                // 3. 수석 장로
+                isChecked('d3_role_cb') || isChecked('d3_worship_cb') || isChecked('d3_offer_cb') ||
+                hasText('d3_monthly') || hasText('d3_dorcas'),
+                // 4. 선교부
+                isChecked('d4_contact') || isChecked('d4_friend') || isChecked('d4_bring') || isChecked('d4_baptize') || isChecked('d4_other_cb'),
+                // 5. 가정 봉사부
+                isChecked('d5_1_church') || isChecked('d5_1_local') || isChecked('d5_1_worship') || isChecked('d5_1_attend') || isChecked('d5_1_other_cb') ||
+                isChecked('d5_2_pray') || isChecked('d5_2_intro') || isChecked('d5_2_invite') || isChecked('d5_2_pastor') || isChecked('d5_2_group') || isChecked('d5_2_seventh') || isChecked('d5_2_other_cb'),
+                // 6. 도르가회
+                isChecked('d6_meet') || isChecked('d6_ask') || isChecked('d6_custom_cb')
+            ];
+
+            let count = 0;
+            deptDone.forEach((done, i) => {
+                const badge = document.getElementById(`status-${i + 1}`);
+                if (done) {
+                    count++;
+                    badge.textContent = '작성 완료 ✓';
+                    badge.className = 'text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-gold-cream text-gold-dark border border-gold';
+                } else {
+                    badge.textContent = '미작성';
+                    badge.className = 'text-xs sm:text-sm font-bold px-3 py-1 rounded-full bg-slate-200 text-slate-600';
+                }
+            });
+
+            const pct = Math.round((count / 6) * 100);
+            document.getElementById('completed-depts').textContent = count;
+            document.getElementById('progress-percent').textContent = `${pct}%`;
+            document.getElementById('progress-bar').style.width = `${pct}%`;
+        }
+
+        /* ---------------- localStorage 저장 / 복원 ---------------- */
+        function handleSave() {
+            renderAll();
+            try {
+                const checkboxes = {};
+                CHECKBOX_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) checkboxes[id] = el.checked;
+                });
+
+                const texts = {};
+                TEXT_IDS.forEach(id => {
+                    const el = document.getElementById(id);
+                    if (el) texts[id] = el.value;
+                });
+
+                localStorage.setItem(STORAGE_KEY, JSON.stringify({
+                    state: appState,
+                    checkboxes,
+                    texts
+                }));
+
+                // 자동 저장 배지 잠깐 표시
+                const badge = document.getElementById('auto-save-badge');
+                if (badge) {
+                    badge.classList.remove('opacity-0');
+                    clearTimeout(saveBadgeTimer);
+                    saveBadgeTimer = setTimeout(() => badge.classList.add('opacity-0'), 1600);
+                }
+            } catch (err) {
+                console.error('저장 오류:', err);
+            }
+        }
+
+        function loadFromStorage() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (!raw) return;
+                const saved = JSON.parse(raw);
+
+                if (saved.state) {
+                    appState.single = { ...appState.single, ...(saved.state.single || {}) };
+                    appState.ox = { ...appState.ox, ...(saved.state.ox || {}) };
+                    appState.multi = { ...appState.multi, ...(saved.state.multi || {}) };
+                    appState.familyTab = saved.state.familyTab || 1;
+                    appState.largeFont = !!saved.state.largeFont;
+                }
+
+                if (saved.checkboxes) {
+                    CHECKBOX_IDS.forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && typeof saved.checkboxes[id] === 'boolean') {
+                            el.checked = saved.checkboxes[id];
+                        }
+                    });
+                }
+
+                if (saved.texts) {
+                    TEXT_IDS.forEach(id => {
+                        const el = document.getElementById(id);
+                        if (el && typeof saved.texts[id] === 'string') {
+                            el.value = saved.texts[id];
+                        }
+                    });
+                }
+
+                switchFamilyTab(appState.familyTab);
+                applyFontSize();
+            } catch (err) {
+                console.error('불러오기 오류:', err);
+            }
+        }
+
+        /* ---------------- 서약서 요약 텍스트 생성 ---------------- */
+        function buildSummaryText() {
+            const isChecked = id => !!(document.getElementById(id)?.checked);
+            const getTxt = id => (document.getElementById(id)?.value || '').trim();
+
+            const name = getTxt('member-name') || 'OOO';
+            const lines = [
+                '━━━━━━━━━━━━━━━━━━━━',
+                '✝ 2027년 온 성도 양육 서약서',
+                '“예수님과 가까이 하여 주의 재림을 준비하기”',
+                '━━━━━━━━━━━━━━━━━━━━',
+                `나 : ${name} 는/은 2027년 아래와 같이 예수님을 가까이하여 주의 재림을 준비하겠습니다.`,
+                ''
+            ];
+
+            let hasAny = false;
+
+            // 1. 안식일 학교
+            const s1 = [];
+            if (isChecked('d1_read')) {
+                const cnt = appState.single.d1_read_cnt;
+                s1.push(`  · 합회 제공 통독 표에 의하여 통독하기${cnt ? ` (${cnt})` : ''}`);
+            }
+            if (isChecked('d1_book')) {
+                const book = getTxt('d1_book_txt');
+                s1.push(`  · 성경책 정독하기${book ? ` (${book})` : ''}`);
+            }
+            if (isChecked('d1_daily')) s1.push('  · 매일 성경절 읽고 말씀 묵상하기');
+            if (isChecked('d1_other_cb')) s1.push(`  · 그 외: ${getTxt('d1_other_txt') || '(미입력)'}`);
+            if (appState.ox.d1_lesson) s1.push(`  · 교과 공부하기: ${appState.ox.d1_lesson}`);
+            if (appState.ox.d1_memory) s1.push(`  · 기억절 쓰기/외우기/읽기: ${appState.ox.d1_memory}`);
+            if (s1.length) {
+                hasAny = true;
+                lines.push('[1. 안식일 학교]', ...s1, '');
+            }
+
+            // 2. 예언의 선물부
+            const s2 = [];
+            if (isChecked('d2_read')) s2.push('  · 합회 제공 통독 표에 의하여 통독하기');
+            if (isChecked('d2_book')) {
+                const book = getTxt('d2_book_txt');
+                s2.push(`  · 예언의 신 정독하기${book ? ` (${book})` : ''}`);
+            }
+            if (isChecked('d2_daily')) s2.push('  · 매일 예언의 신 구절 읽고 말씀 묵상하기');
+            if (isChecked('d2_other_cb')) s2.push(`  · 그 외: ${getTxt('d2_other_txt') || '(미입력)'}`);
+            if (s2.length) {
+                hasAny = true;
+                lines.push('[2. 예언의 선물부]', ...s2, '');
+            }
+
+            // 3. 수석 장로
+            const s3 = [];
+            if (isChecked('d3_role_cb')) {
+                const pos = appState.single.d3_position;
+                s3.push(`  · 직분에 충성하기${pos ? ` (${pos})` : ''}`);
+            }
+            if (isChecked('d3_worship_cb')) {
+                const w = appState.multi.d3_worship || [];
+                s3.push(`  · 예배에 참석하기${w.length ? ` (${w.join(', ')})` : ''}`);
+            }
+            if (isChecked('d3_offer_cb')) {
+                const m = getTxt('d3_monthly');
+                const d = getTxt('d3_dorcas');
+                const parts = [];
+                if (m) parts.push(`월정 ${m}원`);
+                if (d) parts.push(`도르가 ${d}원`);
+                s3.push(`  · 헌신하기(헌금)${parts.length ? `: ${parts.join(', ')}` : ''}`);
+            }
+            if (s3.length) {
+                hasAny = true;
+                lines.push('[3. 수석 장로]', ...s3, '');
+            }
+
+            // 4. 선교부
+            const s4 = [];
+            if (isChecked('d4_contact')) s4.push('  · 연 1명 1회 이상 접촉하기');
+            if (isChecked('d4_friend')) {
+                const fc = appState.single.d4_friend_cnt;
+                s4.push(`  · 사귀기 목표${fc ? `: ${fc}` : ''}`);
+            }
+            if (isChecked('d4_bring')) s4.push('  · 연 1명 1회 이상 교회 데리고 오기');
+            if (isChecked('d4_baptize')) s4.push('  · 연 1명 교인 만들기(침례)');
+            if (isChecked('d4_other_cb')) s4.push(`  · 그 외: ${getTxt('d4_other_txt') || '(미입력)'}`);
+            if (s4.length) {
+                hasAny = true;
+                lines.push('[4. 선교부]', ...s4, '');
+            }
+
+            // 5. 가정 봉사부
+            const s5_1 = [];
+            if (isChecked('d5_1_church')) s5_1.push('  · 교회 봉사 같이하기');
+            if (isChecked('d5_1_local')) s5_1.push('  · 지역사회 봉사 같이하기');
+            if (isChecked('d5_1_worship')) {
+                const freq = appState.multi.d5_1_freq || [];
+                s5_1.push(`  · 가족 예배드리기${freq.length ? ` (${freq.join(', ')})` : ''}`);
+            }
+            if (isChecked('d5_1_attend')) s5_1.push('  · 화·금·안 빠짐 없이 예배 참석하기');
+            if (isChecked('d5_1_other_cb')) s5_1.push(`  · 그 외 성장 계획: ${getTxt('d5_1_other_txt') || '(미입력)'}`);
+
+            const s5_2 = [];
+            if (isChecked('d5_2_pray')) s5_2.push('  · 하루 한 번 이상 신앙을 갖도록 기도하기');
+            if (isChecked('d5_2_intro')) s5_2.push('  · 가족에게 신앙 소개하기');
+            if (isChecked('d5_2_invite')) s5_2.push('  · 특별한 날 초대하기');
+            if (isChecked('d5_2_pastor')) s5_2.push('  · 담임목사 만남 추진');
+            if (isChecked('d5_2_group')) s5_2.push('  · 교회 소그룹 초대하기');
+            if (isChecked('d5_2_seventh')) {
+                const cnt = appState.single.d5_2_seventh_cnt;
+                s5_2.push(`  · 더 세븐스에 가입하여 봉사하기${cnt ? ` (${cnt})` : ''}`);
+            }
+            if (isChecked('d5_2_other_cb')) s5_2.push(`  · 그 외 계획: ${getTxt('d5_2_other_txt') || '(미입력)'}`);
+
+            if (s5_1.length || s5_2.length) {
+                hasAny = true;
+                lines.push('[5. 가정 봉사부]');
+                if (s5_1.length) {
+                    lines.push('  ▸ 가족이 재림교회 출석');
+                    lines.push(...s5_1);
+                }
+                if (s5_2.length) {
+                    lines.push('  ▸ 가족이 신앙하지 못함');
+                    lines.push(...s5_2);
+                }
+                lines.push('');
+            }
+
+            // 6. 도르가회
+            const s6 = [];
+            if (isChecked('d6_meet')) s6.push('  · 년 1회 이상 년 1명 이상 이웃을 만난다.');
+            if (isChecked('d6_ask')) s6.push('  · 년 1회 이상 년 1명 이상 이웃에게 교회가 무엇을 돕는지 묻는다.');
+            if (isChecked('d6_custom_cb')) {
+                s6.push(`  · 년 1회 이상 년 1명 이상 이웃에게: ${getTxt('d6_custom_txt') || '(미입력)'}`);
+            }
+            if (s6.length) {
+                hasAny = true;
+                lines.push('[6. 도르가회]', ...s6, '');
+            }
+
+            if (!hasAny) {
+                lines.push('(아직 선택된 실천 항목이 없습니다. 원하시는 항목을 체크해 주세요.)');
+            }
+
+            return lines.join('\n').trim();
+        }
+
+        /* ---------------- 모달, 복사, 인쇄, 초기화 ---------------- */
+        function openSummaryModal() {
+            document.getElementById('summary-textarea').value = buildSummaryText();
+            const modal = document.getElementById('summary-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeSummaryModal() {
+            const modal = document.getElementById('summary-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // iFrame 호환 원클릭 복사
+        function copySummary() {
+            const textarea = document.getElementById('summary-textarea');
+            textarea.select();
+            textarea.setSelectionRange(0, 99999);
+            try {
+                const ok = document.execCommand('copy');
+                if (ok) {
+                    showToast('서약 내용이 복사되었습니다! 카톡이나 문자에 붙여넣기 하세요.');
+                } else {
+                    showToast('복사에 실패했습니다. 텍스트를 길게 눌러 복사해 주세요.');
+                }
+            } catch (err) {
+                showToast('복사 중 오류가 발생했습니다.');
+            }
+        }
+
+        function handlePrint() {
+            const name = (document.getElementById('member-name')?.value || '').trim();
+            document.getElementById('print-sign-name').textContent = name || '';
+            window.print();
+        }
+
+        function openResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeResetModal() {
+            const modal = document.getElementById('reset-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        function confirmReset() {
+            localStorage.removeItem(STORAGE_KEY);
+            const keepLargeFont = appState.largeFont;
+            appState = createInitialState();
+            appState.largeFont = keepLargeFont;
+
+            CHECKBOX_IDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.checked = false;
+            });
+            TEXT_IDS.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.value = '';
+            });
+
+            switchFamilyTab(1);
+            renderAll();
+            closeResetModal();
+            showToast('모든 항목이 초기화되었습니다.');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-msg').textContent = msg;
+            toast.classList.remove('opacity-0', 'translate-y-2');
+            toast.classList.add('opacity-100', 'translate-y-0');
+
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                toast.classList.remove('opacity-100', 'translate-y-0');
+            }, 2500);
+        }
+    </script>
+</body>
+</html>
